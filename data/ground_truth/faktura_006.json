@@ -1,0 +1,10 @@
+{
+  "leverandoer": "Bruun ApS",
+  "cvr": "92278247",
+  "fakturanummer": "98039",
+  "dato": "2026-05-04",
+  "beloeb_ex_moms": 279.0,
+  "moms": 69.75,
+  "total": 348.75,
+  "_layout": "klassisk"
+}

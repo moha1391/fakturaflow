@@ -1,0 +1,10 @@
+{
+  "leverandoer": "Andersen ApS",
+  "cvr": "11226914",
+  "fakturanummer": "INV-2876",
+  "dato": "2026-03-13",
+  "beloeb_ex_moms": 21444.0,
+  "moms": 5361.0,
+  "total": 26805.0,
+  "_layout": "klassisk"
+}

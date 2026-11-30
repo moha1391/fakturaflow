@@ -1,0 +1,10 @@
+{
+  "leverandoer": "Møller A/S",
+  "cvr": "67947282",
+  "fakturanummer": "INV-8836",
+  "dato": "2026-02-10",
+  "beloeb_ex_moms": 18911.0,
+  "moms": 4727.75,
+  "total": 23638.75,
+  "_layout": "klassisk"
+}

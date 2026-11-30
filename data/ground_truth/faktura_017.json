@@ -1,0 +1,10 @@
+{
+  "leverandoer": "Knudsen & Holm ApS",
+  "cvr": "65625881",
+  "fakturanummer": "42541",
+  "dato": "2026-01-31",
+  "beloeb_ex_moms": 4878.0,
+  "moms": 1219.5,
+  "total": 6097.5,
+  "_layout": "klassisk"
+}

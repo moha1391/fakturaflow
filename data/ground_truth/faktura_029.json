@@ -1,0 +1,10 @@
+{
+  "leverandoer": "Thorsen & Steffensen A/S",
+  "cvr": "95368662",
+  "fakturanummer": "INV-4924",
+  "dato": "2026-06-05",
+  "beloeb_ex_moms": 23217.0,
+  "moms": 5804.25,
+  "total": 29021.25,
+  "_layout": "klassisk"
+}
