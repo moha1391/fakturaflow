@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Svendsen & Kjær A/S",
+  "cvr": "25363892",
+  "fakturanummer": "72113",
+  "dato": "2027-01-02",
+  "beloeb_ex_moms": 25603.0,
+  "moms": 6400.75,
+  "total": 32003.75,
+  "_layout": "engelsk",
+  "forventet_status": "til_gennemsyn",
+  "forventede_koder": [
+    "DATO_I_FREMTIDEN"
+  ]
+}

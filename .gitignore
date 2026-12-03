@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FakturaFlow-database (lokal SQLite)
+data/fakturaflow.db

@@ -4,6 +4,7 @@ Genererer testfakturaer (PDF) og en facitliste (JSON) til FakturaFlow.
 Kør fra projektets rod:
     python scripts/generate_invoices.py            # 30 fakturaer
     python scripts/generate_invoices.py --antal 50
+    python scripts/generate_invoices.py --fejl     # 6 fakturaer med bevidste fejl
 
 Output:
     data/invoices/faktura_001.pdf ...
@@ -29,6 +30,8 @@ from reportlab.pdfgen import canvas
 ROD = Path(__file__).resolve().parent.parent
 PDF_MAPPE = ROD / "data" / "invoices"
 FACIT_MAPPE = ROD / "data" / "ground_truth"
+FEJL_PDF_MAPPE = ROD / "data" / "invoices_fejl"
+FEJL_FACIT_MAPPE = ROD / "data" / "ground_truth_fejl"
 
 fake = Faker("da_DK")
 
@@ -179,7 +182,7 @@ def tegn_klassisk(c, f, skannet=False):
     y -= 6 * mm
     c.line(110 * mm, y, W - 20 * mm, y)
     for label, vaerdi, fed in [("Subtotal ekskl. moms", f["netto"], False),
-                               ("Moms 25 %", f["moms"], False),
+                               (f"Moms {f['momssats']} %", f["moms"], False),
                                ("I alt DKK", f["total"], True)]:
         y -= 7 * mm
         c.setFont("Helvetica-Bold" if fed else "Helvetica", 11 if fed else 10)
@@ -244,7 +247,7 @@ def tegn_moderne(c, f):
     c.drawString(120 * mm, y, "Netto")
     c.drawRightString(W - 23 * mm, y, f"{dansk_tal(f['netto'])} kr.")
     y -= 6 * mm
-    c.drawString(120 * mm, y, "25% moms")
+    c.drawString(120 * mm, y, f"{f['momssats']}% moms")
     c.drawRightString(W - 23 * mm, y, f"{dansk_tal(f['moms'])} kr.")
     y -= 10 * mm
     c.setFillColor(accent)
@@ -299,7 +302,7 @@ def tegn_engelsk(c, f):
         c.drawRightString(W - 20 * mm, y, engelsk_tal(ln["beloeb"]))
 
     y -= 12 * mm
-    for label, vaerdi in [("Subtotal", f["netto"]), ("VAT 25%", f["moms"]),
+    for label, vaerdi in [("Subtotal", f["netto"]), (f"VAT {f['momssats']}%", f["moms"]),
                           ("Total DKK", f["total"])]:
         c.setFont("Helvetica-Bold" if label.startswith("Total") else "Helvetica", 10)
         c.drawString(120 * mm, y, label)
@@ -334,6 +337,7 @@ def lav_faktura(nr: int) -> tuple[dict, str]:
         "linjer": linjer,
         "netto": netto,
         "moms": moms,
+        "momssats": 25,
         "total": netto + moms,
     }
     return f, layout
@@ -351,36 +355,111 @@ def facit(f: dict) -> dict:
     }
 
 
+def gem_faktura(f: dict, layout: str, navn: str, pdf_mappe: Path, facit_mappe: Path,
+                ekstra_facit: dict | None = None) -> None:
+    c = canvas.Canvas(str(pdf_mappe / f"{navn}.pdf"), pagesize=A4)
+    c.setTitle(navn)
+    if layout == "moderne":
+        tegn_moderne(c, f)
+    elif layout == "engelsk":
+        tegn_engelsk(c, f)
+    else:
+        tegn_klassisk(c, f, skannet=(layout == "skannet"))
+    c.save()
+
+    data = facit(f) | {"_layout": layout} | (ekstra_facit or {})
+    (facit_mappe / f"{navn}.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# ---------- fakturaer med bevidste fejl ----------
+
+def ugyldigt_cvr() -> str:
+    """Et gyldigt CVR med ændret kontrolciffer, så modulus 11-kontrollen fejler."""
+    cvr = gyldigt_cvr()
+    return cvr[:7] + str((int(cvr[7]) + 1) % 10)
+
+
+def lav_fejl_fakturaer() -> list[tuple[str, dict, str, dict]]:
+    """6 fakturaer: 1 korrekt original og 5 med hver sin bevidste fejl.
+
+    Fakturaen med dato i fremtiden får en dato 30 dage efter, scriptet køres,
+    så dens facit afhænger af kørselsdatoen.
+    """
+    fakturaer = []
+
+    def tilfoej(navn, f, layout, status, koder):
+        fakturaer.append((navn, f, layout, {"forventet_status": status,
+                                            "forventede_koder": koder}))
+
+    # 1. Korrekt faktura, der senere bliver sendt igen som dublet
+    original, layout = lav_faktura(1)
+    tilfoej("fejl_01_original", original, layout, "godkendt", [])
+
+    # 2. Sælgerens CVR består ikke modulus 11
+    f, layout = lav_faktura(2)
+    f["saelger"]["cvr"] = ugyldigt_cvr()
+    tilfoej("fejl_02_ugyldigt_cvr", f, layout, "til_gennemsyn", ["CVR_UGYLDIG"])
+
+    # 3. Totalen er 100 kr. for høj
+    f, layout = lav_faktura(3)
+    f["total"] += Decimal("100.00")
+    tilfoej("fejl_03_total_passer_ikke", f, layout, "til_gennemsyn", ["SUM_PASSER_IKKE"])
+
+    # 4. 20 % moms i stedet for 25 % (totalen passer med de 20 %)
+    f, layout = lav_faktura(4)
+    f["momssats"] = 20
+    f["moms"] = kr(f["netto"] * Decimal("0.20"))
+    f["total"] = f["netto"] + f["moms"]
+    tilfoej("fejl_04_moms_20", f, layout, "til_gennemsyn", ["MOMS_IKKE_25"])
+
+    # 5. Fakturadato 30 dage ude i fremtiden
+    f, layout = lav_faktura(5)
+    f["dato"] = date.today() + timedelta(days=30)
+    f["forfald"] = f["dato"] + timedelta(days=14)
+    f["dato_tekst"] = dansk_dato(f["dato"], 0)
+    f["forfald_tekst"] = dansk_dato(f["forfald"], 0)
+    tilfoej("fejl_05_dato_i_fremtiden", f, layout, "til_gennemsyn", ["DATO_I_FREMTIDEN"])
+
+    # 6. Samme sælger og fakturanummer som nr. 1, men andre varelinjer
+    f, layout = lav_faktura(6)
+    f["saelger"] = original["saelger"]
+    f["nr"] = original["nr"]
+    tilfoej("fejl_06_dublet", f, layout, "til_gennemsyn", ["DUBLET"])
+
+    return fakturaer
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--antal", type=int, default=30)
     parser.add_argument("--seed", type=int, default=42,
                         help="Samme seed giver de samme fakturaer hver gang")
+    parser.add_argument("--fejl", action="store_true",
+                        help="Lav i stedet 6 fakturaer med bevidste fejl i data/invoices_fejl/")
     args = parser.parse_args()
 
-    random.seed(args.seed)
-    Faker.seed(args.seed)
+    # Fejl-sættet får sit eget seed, så det ikke bliver kopier af de normale fakturaer
+    seed = args.seed + 1000 if args.fejl else args.seed
+    random.seed(seed)
+    Faker.seed(seed)
+
+    if args.fejl:
+        FEJL_PDF_MAPPE.mkdir(parents=True, exist_ok=True)
+        FEJL_FACIT_MAPPE.mkdir(parents=True, exist_ok=True)
+        fakturaer = lav_fejl_fakturaer()
+        for navn, f, layout, ekstra in fakturaer:
+            gem_faktura(f, layout, navn, FEJL_PDF_MAPPE, FEJL_FACIT_MAPPE, ekstra)
+        print(f"Lavet {len(fakturaer)} fejl-fakturaer i {FEJL_PDF_MAPPE.relative_to(ROD)}")
+        return
+
     PDF_MAPPE.mkdir(parents=True, exist_ok=True)
     FACIT_MAPPE.mkdir(parents=True, exist_ok=True)
 
     optaelling = {}
     for i in range(1, args.antal + 1):
         f, layout = lav_faktura(i)
-        navn = f"faktura_{i:03d}"
-
-        c = canvas.Canvas(str(PDF_MAPPE / f"{navn}.pdf"), pagesize=A4)
-        c.setTitle(navn)
-        if layout == "moderne":
-            tegn_moderne(c, f)
-        elif layout == "engelsk":
-            tegn_engelsk(c, f)
-        else:
-            tegn_klassisk(c, f, skannet=(layout == "skannet"))
-        c.save()
-
-        data = facit(f) | {"_layout": layout}
-        (FACIT_MAPPE / f"{navn}.json").write_text(
-            json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        gem_faktura(f, layout, f"faktura_{i:03d}", PDF_MAPPE, FACIT_MAPPE)
         optaelling[layout] = optaelling.get(layout, 0) + 1
 
     print(f"Lavet {args.antal} fakturaer i {PDF_MAPPE.relative_to(ROD)}")

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import anthropic
 from dotenv import load_dotenv
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from fakturaflow.schema import Faktura, tool_schema
 
@@ -73,6 +73,8 @@ class ExtractionResult(BaseModel):
     output_tokens: int
     pris_usd: float
     varighed_s: float
+    # Værktøjskaldets input før validering. Gemmes i databasen, ikke i output-JSON'en.
+    raa_svar: dict = Field(exclude=True)
 
 
 @cache
@@ -183,6 +185,7 @@ def extract_invoice(pdf_path: str | Path, model: str | None = None) -> Extractio
         output_tokens=output_tokens,
         pris_usd=float(round(pris, 6)),
         varighed_s=round(time.perf_counter() - start, 2),
+        raa_svar=kald.input,
     )
     log.info("%s: model %s, %d input + %d output tokens, $%.4f, %.1f s",
              resultat.fil, resultat.model, input_tokens, output_tokens,

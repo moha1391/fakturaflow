@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Møller & Lund ApS",
+  "cvr": "82341871",
+  "fakturanummer": "2026-329",
+  "dato": "2026-09-30",
+  "beloeb_ex_moms": 42297.5,
+  "moms": 10574.38,
+  "total": 52871.88,
+  "_layout": "moderne",
+  "forventet_status": "til_gennemsyn",
+  "forventede_koder": [
+    "CVR_UGYLDIG"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Knudsen ApS",
+  "cvr": "84015466",
+  "fakturanummer": "INV-6242",
+  "dato": "2026-03-29",
+  "beloeb_ex_moms": 2663.0,
+  "moms": 665.75,
+  "total": 3328.75,
+  "_layout": "skannet",
+  "forventet_status": "til_gennemsyn",
+  "forventede_koder": [
+    "DUBLET"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Kristiansen & Søn A/S",
+  "cvr": "43245635",
+  "fakturanummer": "42743",
+  "dato": "2026-11-20",
+  "beloeb_ex_moms": 55900.0,
+  "moms": 13975.0,
+  "total": 69975.0,
+  "_layout": "skannet",
+  "forventet_status": "til_gennemsyn",
+  "forventede_koder": [
+    "SUM_PASSER_IKKE"
+  ]
+}

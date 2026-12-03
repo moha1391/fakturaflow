@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Madsen A/S",
+  "cvr": "67766350",
+  "fakturanummer": "98145",
+  "dato": "2026-09-25",
+  "beloeb_ex_moms": 51800.0,
+  "moms": 10360.0,
+  "total": 62160.0,
+  "_layout": "engelsk",
+  "forventet_status": "til_gennemsyn",
+  "forventede_koder": [
+    "MOMS_IKKE_25"
+  ]
+}
