@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_006.pdf",
+  "faktura": {
+    "leverandoer": "Bruun ApS",
+    "cvr": "92278247",
+    "fakturanummer": "98039",
+    "dato": "2026-05-04",
+    "beloeb_ex_moms": 279.0,
+    "moms": 69.75,
+    "total": 348.75,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3196,
+  "output_tokens": 246,
+  "pris_usd": 0.000443,
+  "varighed_s": 1.72
+}

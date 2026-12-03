@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_001.pdf",
+  "faktura": {
+    "leverandoer": "Christiansen & Søn A/S",
+    "cvr": "43890832",
+    "fakturanummer": "30926",
+    "dato": "2026-01-13",
+    "beloeb_ex_moms": 371.0,
+    "moms": 92.75,
+    "total": 463.75,
+    "sikkerhed": 0.98
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3122,
+  "output_tokens": 251,
+  "pris_usd": 0.017508,
+  "varighed_s": 3.73
+}

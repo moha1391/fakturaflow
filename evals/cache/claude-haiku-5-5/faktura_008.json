@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_008.pdf",
+  "faktura": {
+    "leverandoer": "Dahl & Koch ApS",
+    "cvr": "61333878",
+    "fakturanummer": "2026-553",
+    "dato": "2026-02-19",
+    "beloeb_ex_moms": 688.0,
+    "moms": 172.0,
+    "total": 860.0,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3222,
+  "output_tokens": 252,
+  "pris_usd": 0.000448,
+  "varighed_s": 1.7
+}

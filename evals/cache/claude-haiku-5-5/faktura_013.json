@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_013.pdf",
+  "faktura": {
+    "leverandoer": "Dahl ApS",
+    "cvr": "37868140",
+    "fakturanummer": "27790",
+    "dato": "2026-10-21",
+    "beloeb_ex_moms": 7936.0,
+    "moms": 1984.0,
+    "total": 9920.0,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3152,
+  "output_tokens": 350,
+  "pris_usd": 0.00049,
+  "varighed_s": 1.92
+}

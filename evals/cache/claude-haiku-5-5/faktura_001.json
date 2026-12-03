@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_001.pdf",
+  "faktura": {
+    "leverandoer": "Christiansen & Søn A/S",
+    "cvr": "43890832",
+    "fakturanummer": "30926",
+    "dato": "2026-01-13",
+    "beloeb_ex_moms": 371.0,
+    "moms": 92.75,
+    "total": 463.75,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3122,
+  "output_tokens": 251,
+  "pris_usd": 0.000438,
+  "varighed_s": 2.59
+}

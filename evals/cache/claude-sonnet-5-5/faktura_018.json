@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_018.pdf",
+  "faktura": {
+    "leverandoer": "Kjær & Søn A/S",
+    "cvr": "83395001",
+    "fakturanummer": "INV-1838",
+    "dato": "2026-09-13",
+    "beloeb_ex_moms": 23458.0,
+    "moms": 5864.5,
+    "total": 29322.5,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3155,
+  "output_tokens": 256,
+  "pris_usd": 0.00887,
+  "varighed_s": 2.65
+}

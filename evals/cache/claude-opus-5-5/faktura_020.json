@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_020.pdf",
+  "faktura": {
+    "leverandoer": "Lassen & Kjær A/S",
+    "cvr": "26940974",
+    "fakturanummer": "2026-274",
+    "dato": "2026-06-03",
+    "beloeb_ex_moms": 67200.5,
+    "moms": 16800.13,
+    "total": 84000.63,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3266,
+  "output_tokens": 351,
+  "pris_usd": 0.020084,
+  "varighed_s": 3.99
+}

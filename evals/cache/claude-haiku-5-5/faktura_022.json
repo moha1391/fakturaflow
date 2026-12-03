@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_022.pdf",
+  "faktura": {
+    "leverandoer": "Møller A/S",
+    "cvr": "67947282",
+    "fakturanummer": "INV-8836",
+    "dato": "2026-02-10",
+    "beloeb_ex_moms": 18911.0,
+    "moms": 4727.75,
+    "total": 23638.75,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3235,
+  "output_tokens": 251,
+  "pris_usd": 0.000449,
+  "varighed_s": 2.46
+}

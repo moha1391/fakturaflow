@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_026.pdf",
+  "faktura": {
+    "leverandoer": "Bertelsen A/S",
+    "cvr": "54964757",
+    "fakturanummer": "INV-5122",
+    "dato": "2026-08-26",
+    "beloeb_ex_moms": 9266.0,
+    "moms": 2316.5,
+    "total": 11582.5,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3214,
+  "output_tokens": 254,
+  "pris_usd": 0.017936,
+  "varighed_s": 3.38
+}

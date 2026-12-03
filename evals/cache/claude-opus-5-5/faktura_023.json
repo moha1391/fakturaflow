@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_023.pdf",
+  "faktura": {
+    "leverandoer": "Bertelsen A/S",
+    "cvr": "65942844",
+    "fakturanummer": "65567",
+    "dato": "2026-03-31",
+    "beloeb_ex_moms": 35856.5,
+    "moms": 8964.13,
+    "total": 44820.63,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3185,
+  "output_tokens": 251,
+  "pris_usd": 0.01776,
+  "varighed_s": 2.73
+}

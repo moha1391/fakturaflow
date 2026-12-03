@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_009.pdf",
+  "faktura": {
+    "leverandoer": "Danielsen & Søn ApS",
+    "cvr": "33430981",
+    "fakturanummer": "2026-973",
+    "dato": "2026-05-02",
+    "beloeb_ex_moms": 5383.0,
+    "moms": 1345.75,
+    "total": 6728.75,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3236,
+  "output_tokens": 256,
+  "pris_usd": 0.009032,
+  "varighed_s": 4.03
+}

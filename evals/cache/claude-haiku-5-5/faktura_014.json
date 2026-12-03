@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_014.pdf",
+  "faktura": {
+    "leverandoer": "Holst & Toft ApS",
+    "cvr": "80589573",
+    "fakturanummer": "72739",
+    "dato": "2026-08-16",
+    "beloeb_ex_moms": 41701.0,
+    "moms": 10425.25,
+    "total": 52126.25,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3319,
+  "output_tokens": 387,
+  "pris_usd": 0.000525,
+  "varighed_s": 2.13
+}

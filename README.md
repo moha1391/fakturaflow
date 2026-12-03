@@ -1,6 +1,13 @@
 # fakturaflow
 AI-pipeline der automatiserer behandling af danske fakturaer med LLM, validering, n8n og AI-agent
 
+## Resultater
+
+- På 30 syntetiske fakturaer i 4 layouts fik Claude Opus 5.5, Sonnet 5.5 og Haiku 5.5 alle **30/30 fakturaer helt korrekte** (7 felter: leverandør, CVR, fakturanummer, dato og tre beløb).
+- Prisen pr. 1.000 fakturaer er ca. **119 kr.** med Opus, **58 kr.** med Sonnet og **3 kr.** med Haiku. Haiku er også hurtigst (2,2 s pr. faktura i snit).
+- Test-sættet er for nemt til at skille modellerne ad. Næste skridt er sværere fakturaer, fx rigtige skanninger uden tekstlag.
+- Alle tal, fejllister og metode: [evals/RESULTS.md](evals/RESULTS.md)
+
 ## Sådan kører du udtrækket
 
 Kræver Python 3.11+ og en API-nøgle fra Anthropic.
@@ -56,3 +63,11 @@ Tests (kalder ikke API'et):
 ```bash
 pytest
 ```
+
+## Evals
+
+```bash
+python -m evals.run_evals --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
+```
+
+Kører udtrækket på alle fakturaer i `data/invoices/` og sammenligner med facit. Før kørslen vises et prisoverslag, som skal bekræftes (`--yes` springer over). Resultaterne caches i `evals/cache/`, så kun manglende fakturaer koster penge (`--no-cache` kører alt igen). Rapporten skrives til [evals/RESULTS.md](evals/RESULTS.md).

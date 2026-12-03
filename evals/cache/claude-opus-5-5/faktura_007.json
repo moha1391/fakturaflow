@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_007.pdf",
+  "faktura": {
+    "leverandoer": "Lauridsen & Søn ApS",
+    "cvr": "40103104",
+    "fakturanummer": "2026-652",
+    "dato": "2026-04-26",
+    "beloeb_ex_moms": 6465.0,
+    "moms": 1616.25,
+    "total": 8081.25,
+    "sikkerhed": 0.98
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3214,
+  "output_tokens": 257,
+  "pris_usd": 0.017996,
+  "varighed_s": 3.23
+}

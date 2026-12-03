@@ -383,8 +383,8 @@ def ugyldigt_cvr() -> str:
 def lav_fejl_fakturaer() -> list[tuple[str, dict, str, dict]]:
     """6 fakturaer: 1 korrekt original og 5 med hver sin bevidste fejl.
 
-    Fakturaen med dato i fremtiden får en dato 30 dage efter, scriptet køres,
-    så dens facit afhænger af kørselsdatoen.
+    Fakturaen med dato i fremtiden har en fast dato langt ude i fremtiden, så
+    den altid fanges, uanset hvornår scriptet køres.
     """
     fakturaer = []
 
@@ -413,9 +413,9 @@ def lav_fejl_fakturaer() -> list[tuple[str, dict, str, dict]]:
     f["total"] = f["netto"] + f["moms"]
     tilfoej("fejl_04_moms_20", f, layout, "til_gennemsyn", ["MOMS_IKKE_25"])
 
-    # 5. Fakturadato 30 dage ude i fremtiden
+    # 5. Fakturadato langt ude i fremtiden
     f, layout = lav_faktura(5)
-    f["dato"] = date.today() + timedelta(days=30)
+    f["dato"] = date(2099, 6, 15)
     f["forfald"] = f["dato"] + timedelta(days=14)
     f["dato_tekst"] = dansk_dato(f["dato"], 0)
     f["forfald_tekst"] = dansk_dato(f["forfald"], 0)

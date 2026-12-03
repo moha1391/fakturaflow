@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_004.pdf",
+  "faktura": {
+    "leverandoer": "Andersen ApS",
+    "cvr": "11226914",
+    "fakturanummer": "INV-2876",
+    "dato": "2026-03-13",
+    "beloeb_ex_moms": 21444.0,
+    "moms": 5361.0,
+    "total": 26805.0,
+    "sikkerhed": 0.98
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3260,
+  "output_tokens": 252,
+  "pris_usd": 0.00904,
+  "varighed_s": 2.69
+}

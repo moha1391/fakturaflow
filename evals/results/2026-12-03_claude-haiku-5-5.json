@@ -1,0 +1,41 @@
+{
+  "model": "claude-haiku-5-5",
+  "fakturaer": 30,
+  "fejlede_kald": 0,
+  "andel_7_af_7": 1.0,
+  "felt_noejagtighed": {
+    "leverandoer": 1.0,
+    "cvr": 1.0,
+    "fakturanummer": 1.0,
+    "dato": 1.0,
+    "beloeb_ex_moms": 1.0,
+    "moms": 1.0,
+    "total": 1.0
+  },
+  "pr_layout": {
+    "klassisk": {
+      "fakturaer": 12,
+      "felt_noejagtighed": 1.0
+    },
+    "moderne": {
+      "fakturaer": 10,
+      "felt_noejagtighed": 1.0
+    },
+    "engelsk": {
+      "fakturaer": 5,
+      "felt_noejagtighed": 1.0
+    },
+    "skannet": {
+      "fakturaer": 3,
+      "felt_noejagtighed": 1.0
+    }
+  },
+  "pris_usd_snit": 0.0005058333333333333,
+  "pris_dkk_snit": 0.0032879166666666664,
+  "pris_usd_samlet": 0.015175,
+  "tid_s_snit": 2.187,
+  "tid_s_p95": 2.72,
+  "sikkerhed_snit_korrekte": 0.9703333333333333,
+  "sikkerhed_snit_forkerte": null,
+  "fejl": []
+}

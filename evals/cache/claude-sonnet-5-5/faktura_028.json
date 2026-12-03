@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_028.pdf",
+  "faktura": {
+    "leverandoer": "Olesen & Søn ApS",
+    "cvr": "92997960",
+    "fakturanummer": "21738",
+    "dato": "2026-07-02",
+    "beloeb_ex_moms": 40776.0,
+    "moms": 10194.0,
+    "total": 50970.0,
+    "sikkerhed": 0.98
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3235,
+  "output_tokens": 253,
+  "pris_usd": 0.009,
+  "varighed_s": 3.02
+}

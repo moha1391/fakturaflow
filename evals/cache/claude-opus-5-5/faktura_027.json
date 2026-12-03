@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_027.pdf",
+  "faktura": {
+    "leverandoer": "Andresen & Søn A/S",
+    "cvr": "16811491",
+    "fakturanummer": "2026-553",
+    "dato": "2026-07-23",
+    "beloeb_ex_moms": 1960.0,
+    "moms": 490.0,
+    "total": 2450.0,
+    "sikkerhed": 0.98
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3204,
+  "output_tokens": 254,
+  "pris_usd": 0.017896,
+  "varighed_s": 3.23
+}

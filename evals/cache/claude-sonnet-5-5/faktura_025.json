@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_025.pdf",
+  "faktura": {
+    "leverandoer": "Hansen & Kjær ApS",
+    "cvr": "71593991",
+    "fakturanummer": "68580",
+    "dato": "2026-06-03",
+    "beloeb_ex_moms": 24592.0,
+    "moms": 6148.0,
+    "total": 30740.0,
+    "sikkerhed": 0.93
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3198,
+  "output_tokens": 254,
+  "pris_usd": 0.008936,
+  "varighed_s": 2.83
+}

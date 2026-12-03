@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_016.pdf",
+  "faktura": {
+    "leverandoer": "Andresen & Søn ApS",
+    "cvr": "11094392",
+    "fakturanummer": "42096",
+    "dato": "2026-11-11",
+    "beloeb_ex_moms": 82275.0,
+    "moms": 20568.75,
+    "total": 102843.75,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3191,
+  "output_tokens": 461,
+  "pris_usd": 0.00055,
+  "varighed_s": 2.31
+}

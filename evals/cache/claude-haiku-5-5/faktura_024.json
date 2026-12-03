@@ -1,0 +1,18 @@
+{
+  "fil": "faktura_024.pdf",
+  "faktura": {
+    "leverandoer": "Bech & Søn ApS",
+    "cvr": "41438665",
+    "fakturanummer": "INV-9470",
+    "dato": "2026-07-25",
+    "beloeb_ex_moms": 14100.0,
+    "moms": 3525.0,
+    "total": 17625.0,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3133,
+  "output_tokens": 367,
+  "pris_usd": 0.000497,
+  "varighed_s": 2.07
+}
