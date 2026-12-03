@@ -3,13 +3,14 @@
 Eksempler:
     python -m fakturaflow.cli data/invoices/faktura_001.pdf
     python -m fakturaflow.cli data/invoices
+    python -m fakturaflow.cli data/invoices --model claude-sonnet-5-5
 """
 
 import argparse
 import logging
 from pathlib import Path
 
-from fakturaflow.extract import extract_invoice
+from fakturaflow.extract import UkendtModelError, extract_invoice, valgt_model
 
 log = logging.getLogger("fakturaflow")
 
@@ -26,7 +27,15 @@ def main():
     parser.add_argument("stier", nargs="+", type=Path, help="PDF-filer og/eller mapper med PDF'er")
     parser.add_argument("--output", type=Path, default=Path("data/output"),
                         help="Mappe til JSON-resultaterne (standard: data/output)")
+    parser.add_argument("--model",
+                        help="Claude-model, fx claude-sonnet-5-5. Overskriver ANTHROPIC_MODEL.")
     args = parser.parse_args()
+
+    # Tjek modellen én gang, før der bruges penge på API-kald
+    try:
+        model = valgt_model(args.model)
+    except UkendtModelError as e:
+        parser.error(str(e))
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
@@ -40,7 +49,7 @@ def main():
     ok, fejl, samlet_pris, samlet_tid = 0, 0, 0.0, 0.0
     for pdf in pdfer:
         try:
-            resultat = extract_invoice(pdf)
+            resultat = extract_invoice(pdf, model=model)
         except Exception as e:  # én dårlig faktura må ikke stoppe resten
             log.error("%s: fejlede: %s", pdf.name, e)
             fejl += 1

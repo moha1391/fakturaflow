@@ -21,7 +21,9 @@ python -m fakturaflow.cli data/invoices/faktura_001.pdf
 python -m fakturaflow.cli data/invoices          # en hel mappe
 ```
 
-Resultatet gemmes som JSON i `data/output/` med samme navn som PDF'en. Ud over fakturafelterne indeholder filen den brugte model, tokens, prisen i USD og varigheden. Modellen kan ændres med miljøvariablen `ANTHROPIC_MODEL`, og priserne pr. million tokens ligger i `PRISER_USD_PR_MTOK` i [src/fakturaflow/extract.py](src/fakturaflow/extract.py).
+Resultatet gemmes som JSON i `data/output/` med samme navn som PDF'en. Ud over fakturafelterne indeholder filen den model, der faktisk svarede, tokens, prisen i USD og varigheden.
+
+Modellen vælges med `--model` (fx `--model claude-sonnet-5-5`) eller miljøvariablen `ANTHROPIC_MODEL`. Standard er `claude-opus-5-5`. Priserne pr. million tokens ligger i `PRISER_USD_PR_MTOK` i [src/fakturaflow/extract.py](src/fakturaflow/extract.py). Mangler en model i tabellen, stopper programmet med en fejl i stedet for at regne prisen forkert.
 
 Tests (kalder ikke API'et):
 

@@ -26,15 +26,20 @@ log = logging.getLogger(__name__)
 
 STANDARD_MODEL = "claude-opus-5-5"
 
-# USD pr. million tokens: (input, output). Kilde: Anthropics prisside.
-# Indeholder også de modeller, en eventuel fallback kan ende på.
+# USD pr. million tokens: (input, output).
+# Kilde: https://platform.claude.com/docs/en/about-claude/pricing (tjekket 2026-12-03)
 PRISER_USD_PR_MTOK = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-opus-5": (5.00, 25.00),
-    "claude-opus-4-8": (5.00, 25.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-sonnet-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
+    "claude-haiku-4-5": (1.00, 5.00),
+}
+
+# Haiku 5.5 er dyrere, når en enkelt prompt er over 100.000 input-tokens.
+LANG_PROMPT_PRISER = {
+    "claude-haiku-5-5": (100_000, (0.50, 2.50)),
 }
 
 VAERKTOEJ = "gem_faktura"
@@ -56,10 +61,14 @@ class ExtractionError(Exception):
     """Claude gav ikke et gyldigt svar, heller ikke efter et nyt forsøg."""
 
 
+class UkendtModelError(ValueError):
+    """Modellen mangler i pristabellen, så prisen kan ikke beregnes."""
+
+
 class ExtractionResult(BaseModel):
     fil: str
     faktura: Faktura
-    model: str
+    model: str  # den model, der faktisk svarede (fra API-svaret)
     input_tokens: int
     output_tokens: int
     pris_usd: float
@@ -74,19 +83,38 @@ def _client() -> anthropic.Anthropic:
     return anthropic.Anthropic(max_retries=2)
 
 
-def beregn_pris(model: str, input_tokens: int, output_tokens: int) -> float:
+def valgt_model(model: str | None = None) -> str:
+    """Modellen fra argumentet, ellers ANTHROPIC_MODEL, ellers standardmodellen."""
+    load_dotenv()
+    model = model or os.getenv("ANTHROPIC_MODEL") or STANDARD_MODEL
+    tjek_model_har_pris(model)
+    return model
+
+
+def tjek_model_har_pris(model: str) -> None:
     if model not in PRISER_USD_PR_MTOK:
-        log.warning("Ingen pris for model %s - prisen sættes til 0", model)
-        return 0.0
+        kendte = ", ".join(PRISER_USD_PR_MTOK)
+        raise UkendtModelError(
+            f"Modellen '{model}' mangler i PRISER_USD_PR_MTOK i extract.py. "
+            f"Tilføj dens pris fra Anthropics prisside, eller brug en af: {kendte}")
+
+
+def beregn_pris(model: str, input_tokens: int, output_tokens: int) -> Decimal:
+    """Prisen i USD for ét API-kald."""
+    tjek_model_har_pris(model)
     pris_input, pris_output = PRISER_USD_PR_MTOK[model]
-    pris = (Decimal(input_tokens) * Decimal(str(pris_input))
+    if model in LANG_PROMPT_PRISER:
+        graense, lang_pris = LANG_PROMPT_PRISER[model]
+        if input_tokens > graense:
+            pris_input, pris_output = lang_pris
+    return (Decimal(input_tokens) * Decimal(str(pris_input))
             + Decimal(output_tokens) * Decimal(str(pris_output))) / 1_000_000
-    return float(round(pris, 6))
 
 
-def extract_invoice(pdf_path: str | Path) -> ExtractionResult:
+def extract_invoice(pdf_path: str | Path, model: str | None = None) -> ExtractionResult:
+    """Træk fakturadata ud af en PDF. model overskriver ANTHROPIC_MODEL."""
     pdf_path = Path(pdf_path)
-    model = os.getenv("ANTHROPIC_MODEL", STANDARD_MODEL)
+    model = valgt_model(model)
     start = time.perf_counter()
 
     pdf_b64 = base64.standard_b64encode(pdf_path.read_bytes()).decode("ascii")
@@ -106,24 +134,23 @@ def extract_invoice(pdf_path: str | Path) -> ExtractionResult:
     }
 
     input_tokens = output_tokens = 0
+    pris = Decimal(0)
     for forsoeg in (1, 2):
         # tool_choice "auto": de nyeste modeller (bl.a. claude-opus-5-5) afviser
         # et tvunget værktøjskald, så system-prompten beder om kaldet i stedet.
-        svar = _client().beta.messages.create(
+        svar = _client().messages.create(
             model=model,
             max_tokens=16000,
             system=SYSTEM_PROMPT,
             tools=[tool],
             tool_choice={"type": "auto"},
             output_config={"effort": "medium"},
-            # Afviser modellen af sikkerhedshensyn, prøver API'et selv en anden model.
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
             messages=messages,
         )
+        svarende_model = svar.model  # den model, der faktisk svarede
         input_tokens += svar.usage.input_tokens
         output_tokens += svar.usage.output_tokens
-        model = svar.model  # den model, der faktisk svarede
+        pris += beregn_pris(svarende_model, svar.usage.input_tokens, svar.usage.output_tokens)
 
         if svar.stop_reason == "refusal":
             raise ExtractionError(f"{pdf_path.name}: modellen afviste opgaven")
@@ -151,12 +178,13 @@ def extract_invoice(pdf_path: str | Path) -> ExtractionResult:
     resultat = ExtractionResult(
         fil=pdf_path.name,
         faktura=faktura,
-        model=model,
+        model=svarende_model,
         input_tokens=input_tokens,
         output_tokens=output_tokens,
-        pris_usd=beregn_pris(model, input_tokens, output_tokens),
+        pris_usd=float(round(pris, 6)),
         varighed_s=round(time.perf_counter() - start, 2),
     )
-    log.info("%s: %d input + %d output tokens, $%.4f, %.1f s",
-             resultat.fil, input_tokens, output_tokens, resultat.pris_usd, resultat.varighed_s)
+    log.info("%s: model %s, %d input + %d output tokens, $%.4f, %.1f s",
+             resultat.fil, resultat.model, input_tokens, output_tokens,
+             resultat.pris_usd, resultat.varighed_s)
     return resultat
