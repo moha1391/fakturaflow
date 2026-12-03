@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_04_skanning.pdf",
+  "faktura": {
+    "leverandoer": "Madsen & Møller ApS",
+    "cvr": "11842224",
+    "fakturanummer": "2026-351",
+    "dato": "2026-06-21",
+    "beloeb_ex_moms": 13839.0,
+    "moms": 3459.75,
+    "total": 17298.75,
+    "sikkerhed": 0.95
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 2909,
+  "output_tokens": 255,
+  "pris_usd": 0.008368,
+  "varighed_s": 2.79
+}

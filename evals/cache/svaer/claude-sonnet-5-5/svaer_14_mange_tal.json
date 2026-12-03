@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_14_mange_tal.pdf",
+  "faktura": {
+    "leverandoer": "Steffensen A/S",
+    "cvr": "12814135",
+    "fakturanummer": "2026-349",
+    "dato": "2026-03-23",
+    "beloeb_ex_moms": 22657.5,
+    "moms": 5664.38,
+    "total": 28321.88,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3287,
+  "output_tokens": 252,
+  "pris_usd": 0.009094,
+  "varighed_s": 2.7
+}

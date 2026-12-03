@@ -3,10 +3,10 @@ AI-pipeline der automatiserer behandling af danske fakturaer med LLM, validering
 
 ## Resultater
 
-- På 30 syntetiske fakturaer i 4 layouts fik Claude Opus 5.5, Sonnet 5.5 og Haiku 5.5 alle **30/30 fakturaer helt korrekte** (7 felter: leverandør, CVR, fakturanummer, dato og tre beløb).
-- Prisen pr. 1.000 fakturaer er ca. **119 kr.** med Opus, **58 kr.** med Sonnet og **3 kr.** med Haiku. Haiku er også hurtigst (2,2 s pr. faktura i snit).
-- Test-sættet er for nemt til at skille modellerne ad. Næste skridt er sværere fakturaer, fx rigtige skanninger uden tekstlag.
-- Alle tal, fejllister og metode: [evals/RESULTS.md](evals/RESULTS.md)
+- Claude Opus 5.5, Sonnet 5.5 og Haiku 5.5 udtrak alle 7 felter korrekt på **50/50 fakturaer**: 30 pæne og 20 svære med fælder (skanninger uden tekstlag, kunden øverst, mange tal, rabat/gebyr og to sider).
+- Prisen pr. 1.000 fakturaer er ca. **130 kr.** med Opus, **60 kr.** med Sonnet og **4 kr.** med Haiku. Haiku er også hurtigst.
+- Selv det svære sæt kan altså ikke skille modellerne ad på nøjagtighed. Modellernes egen sikkerhed falder dog på de dårligste skanninger (0,85-0,90 mod 0,97).
+- Alle tal, fejllister og begrænsninger: [evals/RESULTS.md](evals/RESULTS.md)
 
 ## Sådan kører du udtrækket
 
@@ -67,7 +67,8 @@ pytest
 ## Evals
 
 ```bash
-python -m evals.run_evals --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
+python scripts/generate_invoices.py --svaer      # 20 svære fakturaer i data/invoices_svaer
+python -m evals.run_evals --set svaer --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
 ```
 
-Kører udtrækket på alle fakturaer i `data/invoices/` og sammenligner med facit. Før kørslen vises et prisoverslag, som skal bekræftes (`--yes` springer over). Resultaterne caches i `evals/cache/`, så kun manglende fakturaer koster penge (`--no-cache` kører alt igen). Rapporten skrives til [evals/RESULTS.md](evals/RESULTS.md).
+Kører udtrækket på alle fakturaer i et test-sæt (`--set standard` eller `--set svaer`) og sammenligner med facit. Før kørslen vises et prisoverslag, som skal bekræftes (`--yes` springer over). Resultaterne caches i `evals/cache/<sæt>/<model>/`, så kun manglende fakturaer koster penge (`--no-cache` kører alt igen). Rapporten skrives til [evals/RESULTS.md](evals/RESULTS.md).

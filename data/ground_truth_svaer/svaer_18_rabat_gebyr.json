@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Paulsen & Søn ApS",
+  "cvr": "61811370",
+  "fakturanummer": "INV-3407",
+  "dato": "2026-07-05",
+  "beloeb_ex_moms": 16684.6,
+  "moms": 4171.15,
+  "total": 20855.75,
+  "_layout": "rabat_gebyr",
+  "_svaerhed": {
+    "kategori": "rabat/gebyr",
+    "beskrivelse": "Rabatlinje (negativt beløb) og fakturagebyr; 'Varer i alt' er ikke beløbet ekskl. moms"
+  }
+}

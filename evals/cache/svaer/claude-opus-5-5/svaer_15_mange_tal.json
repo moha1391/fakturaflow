@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_15_mange_tal.pdf",
+  "faktura": {
+    "leverandoer": "Klausen & Søn ApS",
+    "cvr": "91123339",
+    "fakturanummer": "INV-1435",
+    "dato": "2026-06-05",
+    "beloeb_ex_moms": 34459.5,
+    "moms": 8614.88,
+    "total": 43074.38,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3341,
+  "output_tokens": 423,
+  "pris_usd": 0.021824,
+  "varighed_s": 4.16
+}

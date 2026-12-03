@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_08_skanning.pdf",
+  "faktura": {
+    "leverandoer": "Svendsen & Søn ApS",
+    "cvr": "79314323",
+    "fakturanummer": "2026-506",
+    "dato": "2026-10-30",
+    "beloeb_ex_moms": 44551.0,
+    "moms": 11137.75,
+    "total": 55688.75,
+    "sikkerhed": 0.9
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2909,
+  "output_tokens": 748,
+  "pris_usd": 0.000665,
+  "varighed_s": 3.93
+}

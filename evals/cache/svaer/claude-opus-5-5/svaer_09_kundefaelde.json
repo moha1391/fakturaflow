@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_09_kundefaelde.pdf",
+  "faktura": {
+    "leverandoer": "Ravn ApS",
+    "cvr": "71112381",
+    "fakturanummer": "INV-7236",
+    "dato": "2026-03-25",
+    "beloeb_ex_moms": 118182.5,
+    "moms": 29545.63,
+    "total": 147728.13,
+    "sikkerhed": 0.95
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 3270,
+  "output_tokens": 353,
+  "pris_usd": 0.02014,
+  "varighed_s": 4.06
+}

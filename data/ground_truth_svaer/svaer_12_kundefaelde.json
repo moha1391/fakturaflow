@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Mathiasen & Søn ApS",
+  "cvr": "88410599",
+  "fakturanummer": "2026-462",
+  "dato": "2026-09-13",
+  "beloeb_ex_moms": 31167.5,
+  "moms": 7791.88,
+  "total": 38959.38,
+  "_layout": "kundefaelde",
+  "_svaerhed": {
+    "kategori": "kunde-fælde",
+    "beskrivelse": "Kunden ('Faktureres til') står øverst med stor skrift og CVR; sælgeren ('Udstedt af') står småt i tynd toplinje"
+  }
+}

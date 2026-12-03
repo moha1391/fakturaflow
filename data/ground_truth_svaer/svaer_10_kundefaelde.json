@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Lind & Lassen A/S",
+  "cvr": "99422645",
+  "fakturanummer": "2026-940",
+  "dato": "2026-01-14",
+  "beloeb_ex_moms": 8639.0,
+  "moms": 2159.75,
+  "total": 10798.75,
+  "_layout": "kundefaelde",
+  "_svaerhed": {
+    "kategori": "kunde-fælde",
+    "beskrivelse": "Kunden ('Køber') står øverst med stor skrift og CVR; sælgeren ('Leverandør') står småt i lille blok til højre"
+  }
+}

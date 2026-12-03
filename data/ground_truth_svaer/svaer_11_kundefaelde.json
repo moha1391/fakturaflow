@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Knudsen ApS",
+  "cvr": "11674151",
+  "fakturanummer": "INV-4616",
+  "dato": "2026-08-22",
+  "beloeb_ex_moms": 70946.0,
+  "moms": 17736.5,
+  "total": 88682.5,
+  "_layout": "kundefaelde",
+  "_svaerhed": {
+    "kategori": "kunde-fælde",
+    "beskrivelse": "Kunden ('Kunde') står øverst med stor skrift og CVR; sælgeren ('Sælger') står småt i sidefod"
+  }
+}

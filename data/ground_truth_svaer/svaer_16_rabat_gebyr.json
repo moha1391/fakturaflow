@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Madsen & Søn ApS",
+  "cvr": "19072606",
+  "fakturanummer": "51294",
+  "dato": "2026-07-21",
+  "beloeb_ex_moms": 13252.7,
+  "moms": 3313.18,
+  "total": 16565.88,
+  "_layout": "rabat_gebyr",
+  "_svaerhed": {
+    "kategori": "rabat/gebyr",
+    "beskrivelse": "Rabatlinje (negativt beløb) og fakturagebyr; 'Varer i alt' er ikke beløbet ekskl. moms"
+  }
+}

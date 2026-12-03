@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_06_skanning.pdf",
+  "faktura": {
+    "leverandoer": "Pedersen ApS",
+    "cvr": "60623430",
+    "fakturanummer": "2026-546",
+    "dato": "2026-06-05",
+    "beloeb_ex_moms": 33061.5,
+    "moms": 8265.38,
+    "total": 41326.88,
+    "sikkerhed": 0.9
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 2909,
+  "output_tokens": 552,
+  "pris_usd": 0.000567,
+  "varighed_s": 3.18
+}

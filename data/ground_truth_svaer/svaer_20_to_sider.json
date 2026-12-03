@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Bertelsen & Søn A/S",
+  "cvr": "97745986",
+  "fakturanummer": "INV-2696",
+  "dato": "2026-01-30",
+  "beloeb_ex_moms": 88688.0,
+  "moms": 22172.0,
+  "total": 110860.0,
+  "_layout": "to_sider",
+  "_svaerhed": {
+    "kategori": "to sider",
+    "beskrivelse": "30 varelinjer over to sider; totalerne står kun på side 2"
+  }
+}

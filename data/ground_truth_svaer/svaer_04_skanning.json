@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Madsen & Møller ApS",
+  "cvr": "11842224",
+  "fakturanummer": "2026-351",
+  "dato": "2026-06-21",
+  "beloeb_ex_moms": 13839.0,
+  "moms": 3459.75,
+  "total": 17298.75,
+  "_layout": "klassisk",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 0.43 (0 = pæn, 1 = dårlig)"
+  }
+}

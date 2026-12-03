@@ -1,10 +1,11 @@
-"""Kør evals: udtræk alle fakturaer med en eller flere modeller og sammenlign med facit.
+"""Kør evals: udtræk alle fakturaer i et test-sæt med en eller flere modeller og
+sammenlign med facit.
 
 Kør fra projektets rod:
-    python -m evals.run_evals --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
+    python -m evals.run_evals --set svaer --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5
 
-Resultaterne caches i evals/cache/<model>/<faktura>.json, så en ny kørsel kun
-betaler for de fakturaer, der mangler. Databasen bliver ikke rørt.
+Resultaterne caches i evals/cache/<sæt>/<model>/<faktura>.json, så en ny kørsel
+kun betaler for de fakturaer, der mangler. Databasen bliver ikke rørt.
 """
 
 import argparse
@@ -13,6 +14,8 @@ import logging
 import sys
 from datetime import date
 from pathlib import Path
+
+import pypdfium2 as pdfium
 
 from evals.compare import sammenlign_faktura
 from evals.report import FakturaEval, lav_rapport, skriv_results_md
@@ -25,34 +28,54 @@ EVALS_MAPPE = Path(__file__).resolve().parent
 CACHE_MAPPE = EVALS_MAPPE / "cache"
 RESULTAT_MAPPE = EVALS_MAPPE / "results"
 
-# Konservativt skøn, når en model ikke har nogen resultater i cachen endnu.
-# En faktura bruger typisk ca. 3.200 input- og 300 output-tokens.
-SKOEN_INPUT_TOKENS = 4000
+SAET = {
+    "standard": {
+        "titel": "Standard-sættet",
+        "invoices": Path("data/invoices"),
+        "facit": Path("data/ground_truth"),
+        "beskrivelse": "30 pænt opstillede fakturaer i fire layouts. Alle har et tekstlag.",
+    },
+    "svaer": {
+        "titel": "Det svære sæt",
+        "invoices": Path("data/invoices_svaer"),
+        "facit": Path("data/ground_truth_svaer"),
+        "beskrivelse": (
+            "20 fakturaer med fælder: 8 skanninger uden tekstlag (rotation, sløring, støj, "
+            "JPEG og 150-200 DPI i stigende grad), 4 hvor kunden står øverst og sælgeren småt, "
+            "3 med mange numre (bl.a. et telefonnummer, der ligner et CVR), 3 med rabat og "
+            "gebyr, og 2 på to sider med totalerne kun på side 2."),
+    },
+}
+
+# Konservativt skøn pr. PDF-side, når en model ikke har resultater i cachen for sættet.
+# En side bruger typisk ca. 3.200 input- og 300 output-tokens.
+SKOEN_INPUT_TOKENS_PR_SIDE = 4000
 SKOEN_OUTPUT_TOKENS = 1000
 
 
-def cache_fil(model: str, pdf: Path) -> Path:
-    return CACHE_MAPPE / model / f"{pdf.stem}.json"
+def cache_fil(saet: str, model: str, pdf: Path) -> Path:
+    return CACHE_MAPPE / saet / model / f"{pdf.stem}.json"
 
 
-def laes_cache(model: str) -> list[dict]:
+def laes_cache(saet: str, model: str) -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8"))
-            for p in sorted((CACHE_MAPPE / model).glob("*.json"))]
+            for p in sorted((CACHE_MAPPE / saet / model).glob("*.json"))]
 
 
-def prisoverslag(model: str, antal_kald: int) -> tuple[float, str]:
-    """(USD for antal_kald, hvordan prisen er fundet)."""
-    tidligere = laes_cache(model)
+def prisoverslag(saet: str, model: str, pdfer: list[Path]) -> tuple[float, str]:
+    """(USD for at køre pdfer, hvordan prisen er fundet)."""
+    tidligere = laes_cache(saet, model)
     if tidligere:
         snit = sum(r["pris_usd"] for r in tidligere) / len(tidligere)
-        return antal_kald * snit, f"snit af {len(tidligere)} tidligere kald"
-    skoen = float(beregn_pris(model, SKOEN_INPUT_TOKENS, SKOEN_OUTPUT_TOKENS))
-    return antal_kald * skoen, "konservativt skøn"
+        return len(pdfer) * snit, f"snit af {len(tidligere)} tidligere kald i sættet"
+    usd = sum(float(beregn_pris(model, len(pdfium.PdfDocument(p)) * SKOEN_INPUT_TOKENS_PR_SIDE,
+                                SKOEN_OUTPUT_TOKENS)) for p in pdfer)
+    return usd, "konservativt skøn pr. side"
 
 
-def koer_udtraek(model: str, pdfer: list[Path]) -> None:
+def koer_udtraek(saet: str, model: str, pdfer: list[Path]) -> None:
     for pdf in pdfer:
-        fil = cache_fil(model, pdf)
+        fil = cache_fil(saet, model, pdf)
         fil.unlink(missing_ok=True)  # et gammelt resultat må ikke stå tilbage, hvis kaldet fejler
         try:
             resultat = extract_invoice(pdf, model=model)
@@ -63,23 +86,23 @@ def koer_udtraek(model: str, pdfer: list[Path]) -> None:
         fil.write_text(resultat.model_dump_json(indent=2), encoding="utf-8")
 
 
-def evaluer(model: str, pdfer: list[Path], facit_mappe: Path) -> list[FakturaEval]:
+def evaluer(saet: str, model: str) -> list[FakturaEval]:
     evals = []
-    for pdf in pdfer:
-        facit = json.loads((facit_mappe / f"{pdf.stem}.json").read_text(encoding="utf-8"))
-        fil = cache_fil(model, pdf)
+    for pdf in sorted(SAET[saet]["invoices"].glob("*.pdf")):
+        facit = json.loads((SAET[saet]["facit"] / f"{pdf.stem}.json").read_text(encoding="utf-8"))
+        fil = cache_fil(saet, model, pdf)
         resultat = json.loads(fil.read_text(encoding="utf-8")) if fil.exists() else None
         udfald = sammenlign_faktura(facit, resultat["faktura"] if resultat else None)
-        evals.append(FakturaEval(pdf.stem, facit["_layout"], facit, udfald, resultat))
+        evals.append(FakturaEval(pdf.stem, facit, udfald, resultat))
     return evals
 
 
 def main():
     parser = argparse.ArgumentParser(description="Mål nøjagtighed, pris og tid for udtrækket.")
+    parser.add_argument("--set", choices=list(SAET), default="standard", dest="saet",
+                        help="Hvilket test-sæt der køres (standard: standard)")
     parser.add_argument("--models", default=STANDARD_MODEL,
                         help="Kommasepareret liste af model-ID'er fra pristabellen")
-    parser.add_argument("--invoices", type=Path, default=Path("data/invoices"))
-    parser.add_argument("--facit", type=Path, default=Path("data/ground_truth"))
     parser.add_argument("--no-cache", action="store_true", help="Kald API'et for alle fakturaer")
     parser.add_argument("--yes", action="store_true", help="Spring bekræftelsen over")
     args = parser.parse_args()
@@ -96,17 +119,19 @@ def main():
     except UkendtModelError as e:
         parser.error(str(e))
 
-    pdfer = sorted(args.invoices.glob("*.pdf"))
-    mangler = {m: [p for p in pdfer if args.no_cache or not cache_fil(m, p).exists()]
+    pdfer = sorted(SAET[args.saet]["invoices"].glob("*.pdf"))
+    if not pdfer:
+        parser.error(f"Ingen PDF'er i {SAET[args.saet]['invoices']}. Kør generatoren først.")
+    mangler = {m: [p for p in pdfer if args.no_cache or not cache_fil(args.saet, m, p).exists()]
                for m in modeller}
 
     # ---------- prisoverslag og bekræftelse ----------
     antal_kald = sum(len(v) for v in mangler.values())
     if antal_kald:
-        print("\nPrisoverslag:")
+        print(f"\nPrisoverslag for sættet '{args.saet}':")
         samlet = 0.0
         for model, liste in mangler.items():
-            usd, kilde = prisoverslag(model, len(liste))
+            usd, kilde = prisoverslag(args.saet, model, liste) if liste else (0.0, "alt i cachen")
             samlet += usd
             print(f"  {model:<20} {len(liste):>3} kald   ca. ${usd:.4f}   ({kilde})")
         print(f"  {'I alt':<20} {antal_kald:>3} kald   ca. ${samlet:.4f}\n")
@@ -116,24 +141,29 @@ def main():
         for model, liste in mangler.items():
             if liste:
                 log.info("Kører %d fakturaer med %s", len(liste), model)
-                koer_udtraek(model, liste)
+                koer_udtraek(args.saet, model, liste)
     else:
         log.info("Alle resultater findes i cachen - ingen API-kald")
 
     # ---------- rapport ----------
     dato = date.today().isoformat()
-    RESULTAT_MAPPE.mkdir(parents=True, exist_ok=True)
-    rapporter = []
+    resultat_mappe = RESULTAT_MAPPE / args.saet
+    resultat_mappe.mkdir(parents=True, exist_ok=True)
     for model in modeller:
-        rapport = lav_rapport(model, evaluer(model, pdfer, args.facit))
-        rapporter.append(rapport)
-        (RESULTAT_MAPPE / f"{dato}_{model}.json").write_text(
+        rapport = lav_rapport(model, evaluer(args.saet, model))
+        (resultat_mappe / f"{dato}_{model}.json").write_text(
             json.dumps(rapport, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
         log.info("%s: %.1f %% fakturaer helt korrekte, %d fejl i alt, $%.4f pr. faktura",
                  model, rapport["andel_7_af_7"] * 100, len(rapport["fejl"]),
                  rapport["pris_usd_snit"] or 0)
 
-    (EVALS_MAPPE / "RESULTS.md").write_text(skriv_results_md(rapporter, dato), encoding="utf-8")
+    # RESULTS.md dækker alle sæt, som de valgte modeller har resultater for i cachen
+    sektioner = [
+        (info["titel"], info["beskrivelse"], [lav_rapport(m, evaluer(saet, m)) for m in modeller])
+        for saet, info in SAET.items()
+        if all(laes_cache(saet, m) for m in modeller)
+    ]
+    (EVALS_MAPPE / "RESULTS.md").write_text(skriv_results_md(sektioner, dato), encoding="utf-8")
     log.info("Rapport skrevet til evals/RESULTS.md")
 
 

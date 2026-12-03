@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Klausen & Søn ApS",
+  "cvr": "91123339",
+  "fakturanummer": "INV-1435",
+  "dato": "2026-06-05",
+  "beloeb_ex_moms": 34459.5,
+  "moms": 8614.88,
+  "total": 43074.38,
+  "_layout": "mange_tal",
+  "_svaerhed": {
+    "kategori": "mange tal",
+    "beskrivelse": "Ordre-, kunde-, EAN- og kontonummer samt et 8-cifret telefonnummer, der består modulus 11 ligesom et CVR"
+  }
+}

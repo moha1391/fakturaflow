@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Steffensen A/S",
+  "cvr": "12814135",
+  "fakturanummer": "2026-349",
+  "dato": "2026-03-23",
+  "beloeb_ex_moms": 22657.5,
+  "moms": 5664.38,
+  "total": 28321.88,
+  "_layout": "mange_tal",
+  "_svaerhed": {
+    "kategori": "mange tal",
+    "beskrivelse": "Ordre-, kunde-, EAN- og kontonummer samt et 8-cifret telefonnummer, der består modulus 11 ligesom et CVR"
+  }
+}

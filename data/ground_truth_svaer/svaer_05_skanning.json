@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Skov A/S",
+  "cvr": "96814682",
+  "fakturanummer": "2026-137",
+  "dato": "2026-10-19",
+  "beloeb_ex_moms": 54526.0,
+  "moms": 13631.5,
+  "total": 68157.5,
+  "_layout": "moderne",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 0.57 (0 = pæn, 1 = dårlig)"
+  }
+}

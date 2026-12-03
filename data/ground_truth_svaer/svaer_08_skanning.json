@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Svendsen & Søn ApS",
+  "cvr": "79314323",
+  "fakturanummer": "2026-506",
+  "dato": "2026-10-30",
+  "beloeb_ex_moms": 44551.0,
+  "moms": 11137.75,
+  "total": 55688.75,
+  "_layout": "moderne",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 1.00 (0 = pæn, 1 = dårlig)"
+  }
+}

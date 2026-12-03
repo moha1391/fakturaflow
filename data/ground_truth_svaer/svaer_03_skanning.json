@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Dahl & Søn A/S",
+  "cvr": "60974977",
+  "fakturanummer": "2026-141",
+  "dato": "2026-08-16",
+  "beloeb_ex_moms": 26168.0,
+  "moms": 6542.0,
+  "total": 32710.0,
+  "_layout": "engelsk",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 0.29 (0 = pæn, 1 = dårlig)"
+  }
+}

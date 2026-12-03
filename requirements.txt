@@ -1,6 +1,7 @@
 # Testdata (scripts/generate_invoices.py)
 reportlab==5.1.2
 faker==40.63.0
+pypdfium2==5.15.2  # render PDF til billede (skanninger i det svære sæt)
 
 # Udtræk med Claude
 anthropic==2.16.0

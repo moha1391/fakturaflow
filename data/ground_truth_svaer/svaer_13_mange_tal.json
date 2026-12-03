@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Mortensen & Søn A/S",
+  "cvr": "41983183",
+  "fakturanummer": "82011",
+  "dato": "2026-07-21",
+  "beloeb_ex_moms": 2031.0,
+  "moms": 507.75,
+  "total": 2538.75,
+  "_layout": "mange_tal",
+  "_svaerhed": {
+    "kategori": "mange tal",
+    "beskrivelse": "Ordre-, kunde-, EAN- og kontonummer samt et 8-cifret telefonnummer, der består modulus 11 ligesom et CVR"
+  }
+}

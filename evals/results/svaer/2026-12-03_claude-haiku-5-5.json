@@ -1,0 +1,87 @@
+{
+  "model": "claude-haiku-5-5",
+  "fakturaer": 20,
+  "fejlede_kald": 0,
+  "andel_7_af_7": 1.0,
+  "felt_noejagtighed": {
+    "leverandoer": 1.0,
+    "cvr": 1.0,
+    "fakturanummer": 1.0,
+    "dato": 1.0,
+    "beloeb_ex_moms": 1.0,
+    "moms": 1.0,
+    "total": 1.0
+  },
+  "pr_layout": {
+    "klassisk": {
+      "fakturaer": 3,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "moderne": {
+      "fakturaer": 3,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "engelsk": {
+      "fakturaer": 2,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "kundefaelde": {
+      "fakturaer": 4,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "mange_tal": {
+      "fakturaer": 3,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "rabat_gebyr": {
+      "fakturaer": 3,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "to_sider": {
+      "fakturaer": 2,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    }
+  },
+  "pr_kategori": {
+    "skanning": {
+      "fakturaer": 8,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "kunde-fælde": {
+      "fakturaer": 4,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "mange tal": {
+      "fakturaer": 3,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "rabat/gebyr": {
+      "fakturaer": 3,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    },
+    "to sider": {
+      "fakturaer": 2,
+      "andel_7_af_7": 1.0,
+      "felt_noejagtighed": 1.0
+    }
+  },
+  "pris_usd_snit": 0.000571,
+  "pris_dkk_snit": 0.0037115,
+  "pris_usd_samlet": 0.01142,
+  "tid_s_snit": 2.6525,
+  "tid_s_p95": 3.82,
+  "sikkerhed_snit_korrekte": 0.961,
+  "sikkerhed_snit_forkerte": null,
+  "fejl": []
+}

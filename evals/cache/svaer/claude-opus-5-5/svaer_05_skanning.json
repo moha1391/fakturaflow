@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_05_skanning.pdf",
+  "faktura": {
+    "leverandoer": "Skov A/S",
+    "cvr": "96814682",
+    "fakturanummer": "2026-137",
+    "dato": "2026-10-19",
+    "beloeb_ex_moms": 54526.0,
+    "moms": 13631.5,
+    "total": 68157.5,
+    "sikkerhed": 0.95
+  },
+  "model": "claude-opus-5-5",
+  "input_tokens": 2909,
+  "output_tokens": 285,
+  "pris_usd": 0.017336,
+  "varighed_s": 3.64
+}

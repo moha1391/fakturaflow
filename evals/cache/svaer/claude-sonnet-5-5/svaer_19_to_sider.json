@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_19_to_sider.pdf",
+  "faktura": {
+    "leverandoer": "Johnsen & Søn A/S",
+    "cvr": "60244170",
+    "fakturanummer": "2026-518",
+    "dato": "2026-02-08",
+    "beloeb_ex_moms": 88327.0,
+    "moms": 22081.75,
+    "total": 110408.75,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 5585,
+  "output_tokens": 256,
+  "pris_usd": 0.01373,
+  "varighed_s": 3.14
+}

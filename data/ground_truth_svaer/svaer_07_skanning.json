@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Danielsen & Krogh A/S",
+  "cvr": "30428714",
+  "fakturanummer": "28010",
+  "dato": "2026-02-04",
+  "beloeb_ex_moms": 19364.0,
+  "moms": 4841.0,
+  "total": 24205.0,
+  "_layout": "klassisk",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 0.86 (0 = pæn, 1 = dårlig)"
+  }
+}

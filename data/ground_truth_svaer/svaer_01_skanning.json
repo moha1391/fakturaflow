@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Nilsson & Schmidt A/S",
+  "cvr": "23778580",
+  "fakturanummer": "75311",
+  "dato": "2026-11-05",
+  "beloeb_ex_moms": 6570.0,
+  "moms": 1642.5,
+  "total": 8212.5,
+  "_layout": "klassisk",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 0.00 (0 = pæn, 1 = dårlig)"
+  }
+}

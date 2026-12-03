@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_01_skanning.pdf",
+  "faktura": {
+    "leverandoer": "Nilsson & Schmidt A/S",
+    "cvr": "23778580",
+    "fakturanummer": "75311",
+    "dato": "2026-11-05",
+    "beloeb_ex_moms": 6570.0,
+    "moms": 1642.5,
+    "total": 8212.5,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 2909,
+  "output_tokens": 256,
+  "pris_usd": 0.008378,
+  "varighed_s": 2.75
+}

@@ -1,0 +1,14 @@
+{
+  "leverandoer": "Kristoffersen & Rasmussen ApS",
+  "cvr": "47566991",
+  "fakturanummer": "INV-8012",
+  "dato": "2026-01-17",
+  "beloeb_ex_moms": 19278.0,
+  "moms": 4819.5,
+  "total": 24097.5,
+  "_layout": "moderne",
+  "_svaerhed": {
+    "kategori": "skanning",
+    "beskrivelse": "Skannet billede uden tekstlag, sværhed 0.14 (0 = pæn, 1 = dårlig)"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_17_rabat_gebyr.pdf",
+  "faktura": {
+    "leverandoer": "Hansen & Koch A/S",
+    "cvr": "20777400",
+    "fakturanummer": "71254",
+    "dato": "2026-09-30",
+    "beloeb_ex_moms": 797.0,
+    "moms": 199.25,
+    "total": 996.25,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-haiku-5-5",
+  "input_tokens": 3287,
+  "output_tokens": 394,
+  "pris_usd": 0.000526,
+  "varighed_s": 2.07
+}

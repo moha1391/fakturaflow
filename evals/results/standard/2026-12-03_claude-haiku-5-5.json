@@ -15,21 +15,26 @@
   "pr_layout": {
     "klassisk": {
       "fakturaer": 12,
+      "andel_7_af_7": 1.0,
       "felt_noejagtighed": 1.0
     },
     "moderne": {
       "fakturaer": 10,
+      "andel_7_af_7": 1.0,
       "felt_noejagtighed": 1.0
     },
     "engelsk": {
       "fakturaer": 5,
+      "andel_7_af_7": 1.0,
       "felt_noejagtighed": 1.0
     },
     "skannet": {
       "fakturaer": 3,
+      "andel_7_af_7": 1.0,
       "felt_noejagtighed": 1.0
     }
   },
+  "pr_kategori": {},
   "pris_usd_snit": 0.0005058333333333333,
   "pris_dkk_snit": 0.0032879166666666664,
   "pris_usd_samlet": 0.015175,

@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_20_to_sider.pdf",
+  "faktura": {
+    "leverandoer": "Bertelsen & Søn A/S",
+    "cvr": "97745986",
+    "fakturanummer": "INV-2696",
+    "dato": "2026-01-30",
+    "beloeb_ex_moms": 88688.0,
+    "moms": 22172.0,
+    "total": 110860.0,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 5641,
+  "output_tokens": 258,
+  "pris_usd": 0.013862,
+  "varighed_s": 2.56
+}

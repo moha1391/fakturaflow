@@ -1,0 +1,18 @@
+{
+  "fil": "svaer_11_kundefaelde.pdf",
+  "faktura": {
+    "leverandoer": "Knudsen ApS",
+    "cvr": "11674151",
+    "fakturanummer": "INV-4616",
+    "dato": "2026-08-22",
+    "beloeb_ex_moms": 70946.0,
+    "moms": 17736.5,
+    "total": 88682.5,
+    "sikkerhed": 0.97
+  },
+  "model": "claude-sonnet-5-5",
+  "input_tokens": 3213,
+  "output_tokens": 253,
+  "pris_usd": 0.008956,
+  "varighed_s": 2.37
+}

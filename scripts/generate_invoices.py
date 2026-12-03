@@ -5,6 +5,7 @@ Kør fra projektets rod:
     python scripts/generate_invoices.py            # 30 fakturaer
     python scripts/generate_invoices.py --antal 50
     python scripts/generate_invoices.py --fejl     # 6 fakturaer med bevidste fejl
+    python scripts/generate_invoices.py --svaer    # 20 svære fakturaer (se svaere_fakturaer.py)
 
 Output:
     data/invoices/faktura_001.pdf ...
@@ -181,9 +182,11 @@ def tegn_klassisk(c, f, skannet=False):
 
     y -= 6 * mm
     c.line(110 * mm, y, W - 20 * mm, y)
-    for label, vaerdi, fed in [("Subtotal ekskl. moms", f["netto"], False),
-                               (f"Moms {f['momssats']} %", f["moms"], False),
-                               ("I alt DKK", f["total"], True)]:
+    # Fakturaer med rabat og gebyr har deres egne totallinjer (se svaere_fakturaer.py)
+    totallinjer = f.get("totallinjer") or [("Subtotal ekskl. moms", f["netto"], False),
+                                           (f"Moms {f['momssats']} %", f["moms"], False),
+                                           ("I alt DKK", f["total"], True)]
+    for label, vaerdi, fed in totallinjer:
         y -= 7 * mm
         c.setFont("Helvetica-Bold" if fed else "Helvetica", 11 if fed else 10)
         c.drawString(110 * mm, y, label)
@@ -437,7 +440,14 @@ def main():
                         help="Samme seed giver de samme fakturaer hver gang")
     parser.add_argument("--fejl", action="store_true",
                         help="Lav i stedet 6 fakturaer med bevidste fejl i data/invoices_fejl/")
+    parser.add_argument("--svaer", action="store_true",
+                        help="Lav i stedet 20 svære fakturaer i data/invoices_svaer/")
     args = parser.parse_args()
+
+    if args.svaer:
+        import svaere_fakturaer  # ligger ved siden af dette script
+        svaere_fakturaer.main(seed=args.seed + 2000)
+        return
 
     # Fejl-sættet får sit eget seed, så det ikke bliver kopier af de normale fakturaer
     seed = args.seed + 1000 if args.fejl else args.seed
